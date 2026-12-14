@@ -55,7 +55,7 @@ run_option() {
         5) read -r -p "Directory to back up: " dir
            bash "$HERE/05_backup.sh" backup "$dir" ;;
         6) delete_file ;;
-        0) echo "Goodbye"; exit 0 ;;
+        0) echo "Thank you for using the menu"; exit 0 ;;
         *) echo "Invalid choice: $1 (use 0 to 6)"; return 1 ;;
     esac
 }
