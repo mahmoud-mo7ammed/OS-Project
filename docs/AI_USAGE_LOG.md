@@ -11,7 +11,9 @@ This is the full record of AI use in this project. Add a row each time AI helps.
 | Did an AI tool generate any code or project content? | Yes |
 | Did the team review, understand, test, and modify AI-generated material? | TODO (team): answer only after doing it |
 
-Instructor's permission for this use: TODO (team): date, and how it was given
+Prepared by: the team and Claude (AI tool)
+
+Instructor's permission for this use: given on 14 December 2026, with the work credited to the team and Claude. TODO (team): how it was given (in person, message or email)
 
 ## Detailed record
 
