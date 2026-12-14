@@ -21,6 +21,7 @@ top_processes() {
 make_report() {
     section "whoami: current user" whoami
     section "date: current date and time" date
+    section "uptime -p: time since last boot" uptime -p
     section "hostname: name of this computer" hostname
     section "pwd: current directory" pwd
     section "uname -sr: system and kernel version" uname -sr
