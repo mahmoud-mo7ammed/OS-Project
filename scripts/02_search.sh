@@ -49,10 +49,14 @@ make_report() {
     sort "$DIR/fruits.txt" | uniq -c | sort -rn
 
     echo
-    echo "== 6. wc: lines, words and characters =="
+    echo "== 6. wc: lines, words and bytes =="
     wc "$DIR/app.log"
 }
 
 make_report | tee "$REPORT"
+if [ "${PIPESTATUS[1]}" -ne 0 ]; then
+    echo "Error: could not save the report"
+    exit 1
+fi
 echo
 echo "Report saved to: $REPORT"

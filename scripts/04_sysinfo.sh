@@ -3,10 +3,15 @@
 PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
 REPORT="$PROJECT/reports/sysinfo_$(date +%Y-%m-%d_%H-%M-%S).txt"
 
+FAILED=0
+
 section() {
     echo "== $1 =="
     shift
-    "$@"
+    if ! "$@"; then
+        echo "Error: this command failed: $1"
+        FAILED=1
+    fi
     echo
 }
 
@@ -28,10 +33,15 @@ make_report() {
 
 mkdir -p "$PROJECT/reports" || exit 1
 
-if make_report > "$REPORT"; then
-    cat "$REPORT"
-    echo "Report saved to: $REPORT"
-else
+if ! make_report > "$REPORT"; then
     echo "Error: could not write the report"
+    exit 1
+fi
+
+cat "$REPORT"
+echo "Report saved to: $REPORT"
+
+if [ "$FAILED" -ne 0 ]; then
+    echo "Warning: at least one command failed"
     exit 1
 fi

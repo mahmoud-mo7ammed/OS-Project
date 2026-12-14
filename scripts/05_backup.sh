@@ -31,6 +31,14 @@ make_backup() {
     fi
 }
 
+list_backup() {
+    if [ ! -f "$1" ]; then
+        echo "Error: backup not found: $1"
+        exit 1
+    fi
+    tar -tzf "$1"
+}
+
 restore_file() {
     if [ ! -f "$1" ]; then
         echo "Error: backup not found: $1"
@@ -48,7 +56,7 @@ restore_file() {
 
 case "$1" in
     backup)  [ $# -eq 2 ] || usage; make_backup "$2" ;;
-    list)    [ $# -eq 2 ] || usage; tar -tzf "$2" ;;
+    list)    [ $# -eq 2 ] || usage; list_backup "$2" ;;
     restore) [ $# -eq 3 ] || usage; restore_file "$2" "$3" ;;
     *)       usage ;;
 esac

@@ -36,6 +36,7 @@ delete_file() {
         rm -- "${DATA:?}/${name:?}" && echo "Deleted: $name"
     else
         echo "Cancelled, nothing was deleted."
+        return 2
     fi
 }
 
@@ -62,9 +63,10 @@ fi
 while true; do
     show_menu
     read -r -p "Choose an option: " choice || exit 0
-    if run_option "$choice"; then
-        echo "[OK] The task finished successfully"
-    else
-        echo "[FAILED] The task did not finish"
-    fi
+    run_option "$choice"
+    case $? in
+        0) echo "[OK] The task finished successfully" ;;
+        2) echo "[CANCELLED] The task was cancelled" ;;
+        *) echo "[FAILED] The task did not finish" ;;
+    esac
 done
