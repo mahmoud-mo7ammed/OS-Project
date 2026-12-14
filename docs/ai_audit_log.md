@@ -34,7 +34,7 @@ Entries 1 to 4 of the earlier log are not visible in the screenshot and are not 
 
 Statement by the team (15 December 2026): both members wrote the six scripts together and edited all of the code by hand. Claude did the remaining work. The team also states that it took the 24 screenshots of 14 December itself. The earlier log says that Claude captured them.
 
-The statement and the earlier log differ on who took the screenshots. Both are recorded here. The earlier log is `docs/AI_USAGE_LOG.md` in the OS-Project repository.
+The statement and the earlier log differ on who took the screenshots. Both are recorded here. The team replaced the earlier log with this one and removed it from the current files. It is still in the Git history of OS-Project (`docs/AI_USAGE_LOG.md`, commit 1bd7634).
 
 ## 2. Record of AI assistance
 
@@ -76,7 +76,6 @@ Not run by Claude in this conversation: the `admin` option of `03_permissions.sh
 - It did not write a new script or program. It changed four existing scripts (entry 9).
 - It did not create a Git repository, commits or a GitHub repository.
 - It did not make or change the 24 screenshots of 14 December in `screenshots/`. It captured only `screenshots/2_environment.png` (entry 10) and `study/claude_vm_test_2026-12-15.png` (entry 9).
-- It did not sign the declaration.
 
 ## 5. Review by the team
 
