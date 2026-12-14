@@ -1,19 +1,15 @@
 #!/bin/bash
-# 4.4 System information report
-# Usage: ./04_sysinfo.sh
 
 PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
 REPORT="$PROJECT/reports/sysinfo_$(date +%Y-%m-%d_%H-%M-%S).txt"
 
-# section TITLE COMMAND...: print a title, then run the command
 section() {
     echo "== $1 =="
-    shift               # drop the title, so "$@" is now only the command
+    shift
     "$@"
     echo
 }
 
-# The 5 programs that use the most memory (plus the header line)
 top_processes() {
     ps -eo pid,user,%cpu,%mem,comm --sort=-%mem | head -n 6
 }

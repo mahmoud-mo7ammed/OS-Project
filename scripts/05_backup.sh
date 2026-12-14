@@ -1,12 +1,8 @@
 #!/bin/bash
-# 4.5 Automated backup
-# Usage: ./05_backup.sh backup DIRECTORY        make a new backup
-#        ./05_backup.sh list ARCHIVE            show the files in a backup
-#        ./05_backup.sh restore ARCHIVE FILE    restore one file
 
 PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
 BACKUPS="$PROJECT/backups"
-STAMP="$(date +%Y-%m-%d_%H-%M-%S)"    # different every second
+STAMP="$(date +%Y-%m-%d_%H-%M-%S)"
 
 usage() {
     echo "Usage: $0 backup DIRECTORY"
@@ -27,7 +23,6 @@ make_backup() {
         echo "Error: backup already exists: $archive"
         exit 1
     fi
-    # -c create, -z compress, -f file name, -C go to this folder first
     if tar -czf "$archive" -C "$(dirname "$source")" "$(basename "$source")"; then
         echo "Success: backup saved to $archive"
     else
@@ -41,7 +36,6 @@ restore_file() {
         echo "Error: backup not found: $1"
         exit 1
     fi
-    # Restore into a new folder, so the original file is never overwritten
     target="$PROJECT/restored/$STAMP"
     mkdir -p "$target"
     if tar -xzf "$1" -C "$target" "$2"; then

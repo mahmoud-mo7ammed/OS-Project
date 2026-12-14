@@ -1,4 +1,3 @@
-// C is compiled: gcc main.c -o main, then ./main
 #include <stdio.h>
 
 int main(void) {

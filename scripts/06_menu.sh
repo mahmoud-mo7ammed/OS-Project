@@ -1,10 +1,7 @@
 #!/bin/bash
-# 4.6 Menu-driven script that combines the other scripts
-# Usage: ./06_menu.sh            show the menu
-#        ./06_menu.sh NUMBER     run one option and exit
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-DATA="$HERE/../test_area/data"        # files may be deleted only from here
+DATA="$HERE/../test_area/data"
 
 show_menu() {
     echo
@@ -18,7 +15,6 @@ show_menu() {
     echo "0) Exit"
 }
 
-# Ask for a file name and delete it safely
 delete_file() {
     if [ ! -d "$DATA" ]; then
         echo "No test files yet. Run option 1 first."
@@ -27,7 +23,6 @@ delete_file() {
     echo "Files you can delete:"
     ls "$DATA"
     read -r -p "File name: " name
-    # A name with / could point outside the test folder, so refuse it
     if [ -z "$name" ] || [[ "$name" == */* ]]; then
         echo "Error: write only a file name, without /"
         return 1
@@ -38,7 +33,6 @@ delete_file() {
     fi
     read -r -p "Delete $name? (yes/no): " answer
     if [ "$answer" = "yes" ]; then
-        # :? stops the script if a variable is empty, so rm never gets "/"
         rm -- "${DATA:?}/${name:?}" && echo "Deleted: $name"
     else
         echo "Cancelled, nothing was deleted."
@@ -60,13 +54,11 @@ run_option() {
     esac
 }
 
-# With an argument: run that option once and return its exit status
 if [ $# -gt 0 ]; then
     run_option "$1"
     exit $?
 fi
 
-# Without an argument: repeat the menu until the user chooses 0
 while true; do
     show_menu
     read -r -p "Choose an option: " choice || exit 0

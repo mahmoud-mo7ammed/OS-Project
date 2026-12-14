@@ -1,12 +1,8 @@
 #!/bin/bash
-# 4.3 Permissions and user/group information
-# Usage: ./03_permissions.sh          permissions and user information
-#        ./03_permissions.sh admin    also create and remove a test user (sudo)
 
 PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
-LAB="$PROJECT/test_area/perm_lab"     # only files in here are changed
+LAB="$PROJECT/test_area/perm_lab"
 
-# show FILE: print permissions as letters and as a number
 show() {
     stat -c "%A  %a  %n" "$1"
 }
@@ -44,7 +40,6 @@ echo "IDs:    $(id)"
 echo "Groups: $(groups)"
 echo "Record: $(getent passwd "$(whoami)")"
 
-# Administration part: only when asked for, and only on our own test names
 if [ "$1" = "admin" ]; then
     TEST_USER="osp_testuser"
     TEST_GROUP="osp_testgroup"

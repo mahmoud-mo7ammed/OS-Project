@@ -1,12 +1,8 @@
 #!/bin/bash
-# 4.1 Directory and file management
-# Usage: ./01_files.sh
 
-# Absolute path of the project folder (the parent of this script's folder)
 PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
 BASE="$PROJECT/test_area"
 
-# make_dir DIR: create a directory only if it does not exist
 make_dir() {
     if [ -d "$1" ]; then
         echo "Already exists: $1"
@@ -18,7 +14,6 @@ make_dir() {
     fi
 }
 
-# make_file FILE TEXT: create a file only if it does not exist
 make_file() {
     if [ -e "$1" ]; then
         echo "Already exists: $1"
@@ -28,7 +23,6 @@ make_file() {
     fi
 }
 
-# copy_file FROM TO: copy, but never overwrite
 copy_file() {
     if [ -e "$2" ]; then
         echo "Already exists, not copied: $2"
@@ -37,7 +31,6 @@ copy_file() {
     fi
 }
 
-# move_file FROM TO: move or rename, but never overwrite
 move_file() {
     if [ -e "$2" ]; then
         echo "Already exists, not moved: $2"
@@ -56,7 +49,6 @@ echo
 echo "== 2. Create sample files =="
 make_file "$BASE/docs/notes.txt" "These are my notes"
 make_file "$BASE/data/delete_me.txt" "This is only a test file"
-# These two are moved or renamed below, so create them only the first time
 [ -e "$BASE/archive/old.txt" ] || make_file "$BASE/data/old.txt" "An old file"
 [ -e "$BASE/docs/tasks.txt" ] || make_file "$BASE/docs/todo.txt" "Finish the project"
 

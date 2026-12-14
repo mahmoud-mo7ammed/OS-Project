@@ -1,4 +1,3 @@
-// C++ is compiled: g++ main.cpp -o main, then ./main
 #include <iostream>
 
 int main() {

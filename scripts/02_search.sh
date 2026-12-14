@@ -1,15 +1,12 @@
 #!/bin/bash
-# 4.2 Searching and text processing
-# Usage: ./02_search.sh [WORD]      (the default word is "error")
 
 PROJECT="$(cd "$(dirname "$0")/.." && pwd)"
 DIR="$PROJECT/test_area/search"
 REPORT="$PROJECT/reports/search_report.txt"
-WORD="${1:-error}"          # first argument, or "error" if none was given
+WORD="${1:-error}"
 
 mkdir -p "$DIR" "$PROJECT/reports" || exit 1
 
-# Sample data (created only once)
 if [ ! -f "$DIR/app.log" ]; then
     cat > "$DIR/app.log" <<'DATA'
 info: program started
@@ -49,7 +46,6 @@ make_report() {
 
     echo
     echo "== 5. sort | uniq -c: how many times each fruit appears =="
-    # uniq only joins lines that are next to each other, so sort comes first
     sort "$DIR/fruits.txt" | uniq -c | sort -rn
 
     echo
@@ -57,7 +53,6 @@ make_report() {
     wc "$DIR/app.log"
 }
 
-# tee shows the output on the screen and saves it to the report file
 make_report | tee "$REPORT"
 echo
 echo "Report saved to: $REPORT"

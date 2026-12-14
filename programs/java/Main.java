@@ -1,5 +1,3 @@
-// Java is compiled to bytecode, then run by the JVM:
-// javac Main.java, then java Main
 public class Main {
     public static void main(String[] args) {
         int[] grades = {85, 90, 80};

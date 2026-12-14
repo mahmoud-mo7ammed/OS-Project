@@ -1,5 +1,4 @@
 #!/bin/bash
-# Bash is interpreted: bash script.sh
 grades=(85 90 80)
 
 total=0
