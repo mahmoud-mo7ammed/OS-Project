@@ -27,4 +27,4 @@ Everything the scripts create stays inside this folder
 | Java | `javac Main.java && java Main` |
 | Bash | `bash script.sh` |
 
-Prepared by the team and Claude (AI tool). Details are in `docs/AI_USAGE_LOG.md`.
+AI assistance is recorded in `docs/AI_USAGE_LOG.md`.
