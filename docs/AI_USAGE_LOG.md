@@ -24,6 +24,8 @@ Instructor's permission for this use: TODO (team): date, and how it was given
 | 5 | Claude (Claude Code) | Wrote the Python, C, C++, Java and Bash programs in `programs/` | TODO |
 | 6 | Claude (Claude Code) | Ran the scripts and programs in our Ubuntu VM and captured the screenshots from those real runs | TODO |
 | 7 | Claude (Claude Code) | Wrote an Arabic study guide and a writing guide for the team (not submitted), and this record | TODO |
+| 8 | Claude (Claude Code) | Set up Git in our VM and ran the commits, branches, merge and conflict resolution, and captured the screenshots | TODO |
+| 9 | Claude (Claude Code) | Wrote README.md and the final report | TODO |
 
 ## Work done by the team
 
