@@ -1,0 +1,5 @@
+# Linux line endings, so the scripts also run after a checkout on Windows
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.docx binary
