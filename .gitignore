@@ -1,0 +1,9 @@
+# compiled output
+*.class
+programs/c/main
+programs/cpp/main
+# created when the scripts run
+test_area/
+reports/
+backups/
+restored/
